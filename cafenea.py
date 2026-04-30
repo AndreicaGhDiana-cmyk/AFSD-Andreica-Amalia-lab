@@ -1,4 +1,4 @@
-# 1 - Initializare
+
 produse = ["espresso", "latte", "cappuccino", "ceai", "ciocolata calda", "croissant"]
 preturi = [8.0, 12.0, 11.0, 7.0, 10.0, 9.0]
 stoc = [20, 15, 18, 30, 12, 10]
@@ -8,7 +8,7 @@ reducere_curenta = 0.0
 tip_reducere_curenta = "fara"
 
 
-# 2 - Afisare meniu produse
+
 def afisare_meniu(produse, preturi, stoc):
     print("\n========== MENIU PRODUSE ==========")
     for i in range(len(produse)):
@@ -16,7 +16,6 @@ def afisare_meniu(produse, preturi, stoc):
     print("===================================")
 
 
-# 3 - Adaugare produs in comanda
 def adauga_produs_in_comanda(cant_comanda, stoc, index, cantitate):
     if index < 0 or index >= len(cant_comanda):
         print("Index invalid.")
@@ -37,7 +36,6 @@ def adauga_produs_in_comanda(cant_comanda, stoc, index, cantitate):
     return True
 
 
-# 4 - Scadere/eliminare produs din comanda
 def scade_produs_din_comanda(cant_comanda, index, cantitate):
     if index < 0 or index >= len(cant_comanda):
         print("Index invalid.")
@@ -56,7 +54,6 @@ def scade_produs_din_comanda(cant_comanda, index, cantitate):
     return True
 
 
-# 5 - Calcul total
 def calcul_total(cant_comanda, preturi):
     total = 0.0
     for i in range(len(cant_comanda)):
@@ -64,7 +61,7 @@ def calcul_total(cant_comanda, preturi):
     return total
 
 
-# 6 - Stabilire reducere
+
 def stabilire_reducere(total, tip_reducere):
     reducere = 0.0
 
@@ -102,7 +99,6 @@ def stabilire_reducere(total, tip_reducere):
     return reducere
 
 
-# 7 - Afisare bon
 def afisare_bon(produse, preturi, cant_comanda, reducere):
     total = calcul_total(cant_comanda, preturi)
     total_final = total - reducere
@@ -120,23 +116,20 @@ def afisare_bon(produse, preturi, cant_comanda, reducere):
     print("================================")
 
 
-# 8 - Finalizare comanda
 def finalizare_comanda(stoc, cant_comanda):
     for i in range(len(stoc)):
         stoc[i] -= cant_comanda[i]
         cant_comanda[i] = 0
 
 
-# 9 - Anulare comanda
 def anulare_comanda(cant_comanda):
     for i in range(len(cant_comanda)):
         cant_comanda[i] = 0
 
 
-# 10 - Meniul principal
 while True:
     print("\n========== MENIU PRINCIPAL ==========")
-    print("1. Afisare meniu produse")
+    print("1. Afisare meniu produse.csv")
     print("2. Adaugare produs in comanda")
     print("3. Scadere/eliminare produs din comanda")
     print("4. Aplicare reducere")
@@ -212,7 +205,7 @@ while True:
         total_curent = calcul_total(cant_comanda, preturi)
 
         if total_curent == 0:
-            print("Nu exista produse in comanda.")
+            print("Nu exista produse.csv in comanda.")
         else:
             reducere_efectiva = stabilire_reducere(total_curent, tip_reducere_curenta)
             afisare_bon(produse, preturi, cant_comanda, reducere_efectiva)
